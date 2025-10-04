@@ -17,6 +17,11 @@ struct Triangle {
     double st3;
     int color; // 1-7
 };
+union shapes {
+    Rectangle myRectangle;
+    Circle myCircle;
+    Triangle myTriangle;
+};
 double rectArea(const Rectangle& r) {
     return r.width * r.height;
 }
@@ -26,8 +31,7 @@ double circleArea(const Circle& c) {
 }
 double triangleArea(const Triangle& t) {
     double p = (t.st1 + t.st2 + t.st3) / 2.0;
-    return (p * (p - t.st1) * (p - t.st2) * (p - t.st3) > 0) ?
-        sqrt(p * (p - t.st1) * (p - t.st2) * (p - t.st3)) : 0.0;
+    return (p * (p - t.st1) * (p - t.st2) * (p - t.st3) > 0) ? sqrt(p * (p - t.st1) * (p - t.st2) * (p - t.st3)) : 0.0;
 }
 void printColor(int color) {
     if (color == 1) std::cout << "красный";
@@ -99,62 +103,61 @@ int main() {
     double E;
     std::cout << "Введите пороговую площадь : ";
     std::cin >> E;
-
-    Rectangle myRectangle;
+    shapes shape;
     bool f = true;
     while (f) {
         std::cout << "Введите ширину прямоугольника: ";
-        std::cin >> myRectangle.width;
-        if (myRectangle.width > 0) f = false;
+        std::cin >> shape.myRectangle.width;
+        if (shape.myRectangle.width > 0) f = false;
         else std::cout << "Ошибка! Ширина должна быть больше нуля." << std::endl;
     }
 
     f = true;
     while (f) {
         std::cout << "Введите высоту прямоугольника: ";
-        std::cin >> myRectangle.height;
-        if (myRectangle.height > 0) f = false;
+        std::cin >> shape.myRectangle.height;
+        if (shape.myRectangle.height > 0) f = false;
         else std::cout << "Ошибка! Высота должна быть больше нуля." << std::endl;
     }
 
-    myRectangle.color = inputColor();
-
-    Circle myCircle;
+    shape.myRectangle.color = inputColor();
+    std::cout << "Результат: ";
+    printRectangle(shape.myRectangle, E);
     f = true;
     while (f) {
         std::cout << "Введите радиус круга: ";
-        std::cin >> myCircle.radius;
-        if (myCircle.radius > 0) f = false;
+        std::cin >> shape.myCircle.radius;
+        if (shape.myCircle.radius > 0) f = false;
         else std::cout << "Ошибка! Радиус должен быть больше нуля." << std::endl;
     }
 
-    myCircle.color = inputColor();
-
-    Triangle myTriangle;
+    shape.myCircle.color = inputColor();
+    std::cout << "Результат: ";
+    printCircle(shape.myCircle, E);
     f = true;
     while (f) {
         std::cout << "Введите первую сторону треугольника: ";
-        std::cin >> myTriangle.st1;
-        if (myTriangle.st1 > 0) f = false;
+        std::cin >> shape.myTriangle.st1;
+        if (shape.myTriangle.st1 > 0) f = false;
         else std::cout << "Ошибка! Сторона должна быть больше нуля." << std::endl;
     }
 
     f = true;
     while (f) {
         std::cout << "Введите вторую сторону треугольника: ";
-        std::cin >> myTriangle.st2;
-        if (myTriangle.st2 > 0) f = false;
+        std::cin >> shape.myTriangle.st2;
+        if (shape.myTriangle.st2 > 0) f = false;
         else std::cout << "Ошибка! Сторона должна быть больше нуля." << std::endl;
     }
 
     f = true;
     while (f) {
         std::cout << "Введите третью сторону треугольника: ";
-        std::cin >> myTriangle.st3;
-        if (myTriangle.st3 > 0) {
-            if (myTriangle.st1 + myTriangle.st2 > myTriangle.st3 &&
-                myTriangle.st1 + myTriangle.st3 > myTriangle.st2 &&
-                myTriangle.st2 + myTriangle.st3 > myTriangle.st1) {
+        std::cin >> shape.myTriangle.st3;
+        if (shape.myTriangle.st3 > 0) {
+            if (shape.myTriangle.st1 + shape.myTriangle.st2 > shape.myTriangle.st3 &&
+                shape.myTriangle.st1 + shape.myTriangle.st3 > shape.myTriangle.st2 &&
+                shape.myTriangle.st2 + shape.myTriangle.st3 > shape.myTriangle.st1) {
                 f = false;
             }
             else {
@@ -165,9 +168,7 @@ int main() {
             std::cout << "Ошибка! Сторона должна быть больше нуля." << std::endl;
         }
     }
-    myTriangle.color = inputColor();
-    std::cout << "\nРезультаты:\n";
-    printRectangle(myRectangle, E);
-    printCircle(myCircle, E);
-    printTriangle(myTriangle, E);
+    shape.myTriangle.color = inputColor();
+    std::cout << "Результат: ";
+    printTriangle(shape.myTriangle, E);
 }
